@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Request as RequestEntity;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+use App\Repository\RequestRepository;
+use Symfony\Component\Serializer\Encoder\JsonEncode;
+use Symfony\Component\HttpFoundation\Request;
+
+class RequestsController extends AbstractController
+{
+    /**
+     * @Route("/requests", name="list_requests", methods={"GET"})
+     */
+    public function list(RequestRepository $requestRepository): JsonResponse //returns all requests
+    {
+        return $this->json($requestRepository->listAll()); //get a json response on all the items in the printer list
+    }
+
+    /**
+     * @Route("/requests/{id}", name="list_request", methods={"GET"})
+     */
+    public function show(int $id, RequestRepository $requestRepository): JsonResponse //returns one request
+    {
+        //$id = $request->query->get('id'); //DO NOT USE, this is not needed due to the API taking over the URL
+        $data = $requestRepository->listOne($id); //obtains the formatted php array of the requested row
+        if (!$data) {
+            return $this->json(['Error' => 'Request not Found'], 404); //if data is returned as null, print an error
+        }
+        return $this->json($data); //encodes the php array into a json
+    }
+
+    /**
+     * @Route("/requests", name="add_request", methods={"POST"})
+     */
+    public function create(Request $request, RequestRepository $requestRepository): JsonResponse
+    {
+        $rawdata = $request->getContent(); //brings over the raw text from the json request
+        $data = json_decode($rawdata, true); //turns the raw text into a php array
+
+        $response = $requestRepository->create($data);
+
+        return $this->json(['status' => 'Success', 'message' => 'Request Added into the List', 'data' => $response], 201);
+    }
+}
