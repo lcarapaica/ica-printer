@@ -37,7 +37,7 @@ class RequestsController extends AbstractController
     /**
      * @Route("/requests", name="add_request", methods={"POST"})
      */
-    public function create(Request $request, RequestRepository $requestRepository): JsonResponse
+    public function create(Request $request, RequestRepository $requestRepository): JsonResponse //creates a request
     {
         $rawdata = $request->getContent(); //brings over the raw text from the json request
         $data = json_decode($rawdata, true); //turns the raw text into a php array
@@ -45,5 +45,17 @@ class RequestsController extends AbstractController
         $response = $requestRepository->create($data);
 
         return $this->json(['status' => 'Success', 'message' => 'Request Added into the List', 'data' => $response], 201);
+    }
+
+    /**
+     * @Route("/requests/{id}", name="delete_request", methods={"DELETE"})
+     */
+    public function delete(int $id, RequestRepository $requestRepository): JsonResponse //deletes a request
+    {
+        $data = $requestRepository->deleteOne($id); //attempts to delete the request
+        if (!$data) {
+            return $this->json(['Error' => 'Request not Found'], 404); //if data is returned as null, print an error
+        }
+        return $this->json([['status' => 'Success', 'message' => 'Request deleted from the list']], 200); //encodes the php array into a json
     }
 }

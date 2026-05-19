@@ -73,4 +73,20 @@ class RequestRepository extends ServiceEntityRepository
 
         return $this->listOne($request->getId()); //returns the request so the controller gets the ID
     }
+    public function deleteOne($data) //deletes one request
+    {
+        $request = $this->find($data); //searches for the request
+        if(!$request){ //if the request doesn't exist, return null
+            return null;
+        }
+        if($request->getDeletedAt()){
+            return null;
+        }
+        $request->setDeletedAt(new \DateTimeImmutable()); //if the request is found, then set its date to current datetime
+
+        $this->getEntityManager()->persist($request); //prepares the object to add to DB
+        $this->getEntityManager()->flush(); //adds the object to the DB
+
+        return; //SOMETHING WRONG HERE FIX LATER
+    }
 }
