@@ -52,7 +52,7 @@ class RequestRepository extends ServiceEntityRepository
             'id' => $request->getId(),
             'header' => $request->getHeader(),
             'body' => $request->getBody(),
-            'registeredAt' => $request->getRegisteredAt() ? $request->getRegisteredAt()->format('Y-m-d H:i:s') : null, //terciary operator to indicate that if it exists, then set the format, if it doesn't it's null
+            'registeredAt' => $request->getRegisteredAt() ? $request->getRegisteredAt()->format('Y-m-d H:i:s') : null, //ternary operator to indicate that if it exists, then set the format, if it doesn't it's null
             'printedAt' => $request->getPrintedAt() ? $request->getPrintedAt()->format('Y-m-d H:i:s') : null,
             'deletedAt' => $request->getDeletedAt() ? $request->getDeletedAt()->format('Y-m-d H:i:s') : null
         ];
@@ -87,6 +87,6 @@ class RequestRepository extends ServiceEntityRepository
         $this->getEntityManager()->persist($request); //prepares the object to add to DB
         $this->getEntityManager()->flush(); //adds the object to the DB
 
-        return; //SOMETHING WRONG HERE FIX LATER
+        return $request;
     }
 }

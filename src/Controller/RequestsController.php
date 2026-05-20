@@ -42,9 +42,9 @@ class RequestsController extends AbstractController
         $rawdata = $request->getContent(); //brings over the raw text from the json request
         $data = json_decode($rawdata, true); //turns the raw text into a php array
 
-        $response = $requestRepository->create($data);
+        $response = $requestRepository->create($data); //adds the request into the database
 
-        return $this->json(['status' => 'Success', 'message' => 'Request Added into the List', 'data' => $response], 201);
+        return $this->json(['status' => 'Success', 'message' => 'Request Added into the List', 'data' => $response], 201); //returns a successful message in json
     }
 
     /**
@@ -56,6 +56,6 @@ class RequestsController extends AbstractController
         if (!$data) {
             return $this->json(['Error' => 'Request not Found'], 404); //if data is returned as null, print an error
         }
-        return $this->json([['status' => 'Success', 'message' => 'Request deleted from the list']], 200); //encodes the php array into a json
+        return $this->json(['status' => 'Success', 'message' => 'Request deleted from the list'], 200); //returns a successful message in json
     }
 }
