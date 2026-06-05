@@ -40,6 +40,11 @@ class Request
     /**
      * @ORM\Column(type="datetimetz_immutable", nullable=true)
      */
+    private $updatedAt;
+
+    /**
+     * @ORM\Column(type="datetimetz_immutable", nullable=true)
+     */
     private $deletedAt;
 
     public function getId(): ?int
@@ -91,6 +96,18 @@ class Request
     public function setPrintedAt(?\DateTimeImmutable $printedAt): self
     {
         $this->printedAt = $printedAt;
+
+        return $this;
+    }
+
+    public function getUpdatedAt(): ?\DateTimeImmutable
+    {
+        return $this->updatedAt;
+    }
+
+    public function setUpdatedAt(?\DateTimeImmutable $updatedAt): self
+    {
+        $this->updatedAt = $updatedAt;
 
         return $this;
     }

@@ -48,6 +48,29 @@ class RequestsController extends AbstractController
     }
 
     /**
+     * @Route("/requests/{id}", name="update_request", methods={"PUT"})
+     */
+    public function update(Request $request, int $id, RequestRepository $requestRepository): JsonResponse //updates a request
+    {
+        $content = $requestRepository->find($id); //populate an object with the row
+
+        if (!$content) { // Check if the request exists
+            return $this->json(['Error' => 'The request does not exist']);
+        }
+
+        $rawdata = $request->getContent(); //brings over the raw text from the json request
+        $data = json_decode($rawdata, true); //turns the raw text into a php array
+
+        if (!$data) { // If the request was empty throw an error
+            return $this->json(['Error' => 'Empty JSON payload']);
+        }
+
+        $response = $requestRepository->update($data, $content);
+
+        return $this->json(['status' => 'Success', 'message' => 'Rquest updated', 'data' => $response], 201); //returns a successful message in json
+    }
+
+    /**
      * @Route("/requests/{id}", name="delete_request", methods={"DELETE"})
      */
     public function delete(int $id, RequestRepository $requestRepository): JsonResponse //deletes a request
